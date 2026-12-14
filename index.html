@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>YKS (TYT - AYT - YDT) Puan ve Sıralama Hesaplama Robotu | Rehberlik Servisi</title>
+  <meta name="description" content="Rehberlik Servisi YKS Puan ve Sıralama Hesaplama Robotu: TYT, AYT, YDT netlerinizle güncel ÖSYM katsayılarına göre 2024, 2023, 2022, 2021 ve 2020 karşılaştırmalı tahmini sıralamalarınızı hesaplayın.">
+  <meta name="keywords" content="yks puan hesaplama, yks sıralama hesaplama, tyt puan hesaplama, ayt sıralama, ertan sinan sahin yks hesaplama, rehberlik servisi, yks 2024 sıralama">
+  <meta property="og:title" content="YKS Puan ve Yıllara Göre Sıralama Hesaplama | Rehberlik Servisi">
+  <meta property="og:description" content="ÖSYM güncel katsayıları ve geçmiş 5 yılın resmi yığınsal verileriyle YKS tahmini başarı sıranızı hemen öğrenin.">
+  <meta property="og:type" content="website">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <a href="#" class="brand-logo">
+          <div class="logo-badge">RS</div>
+          <div class="brand-text">
+            <h1>Rehberlik Servisi</h1>
+            <span>YKS Tercih ve Rehberlik Platformu</span>
+          </div>
+        </a>
+        <div class="badge-tag">
+          <span>⚡ ÖSYM Güncel Katsayıları &amp; 5 Yıl Karşılaştırmalı</span>
+        </div>
+      </div>
+
+      <div class="header-intro">
+        <h2>YKS (TYT - AYT - YDT) Puan ve Yıllara Göre Sıralama Hesaplama</h2>
+        <p>
+          Doğru/yanlış veya netlerinizi girerek ham ve yerleştirme puanınızı hesaplayın; sınavınızın 
+          <strong>2024, 2023, 2022, 2021 ve 2020</strong> yıllarındaki gerçek ÖSYM yığınsal dağılımına göre tahmini başarı sıralamasını karşılaştırın.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- Action Bar: Presets & Mode Toggle -->
+    <div class="action-bar-card">
+      <div class="mode-selector">
+        <button type="button" id="modeDyBtn" class="mode-btn active" title="Doğru ve Yanlış sayılarını girerek net hesaplatın">
+          ✏️ Doğru / Yanlış Gir
+        </button>
+        <button type="button" id="modeNetBtn" class="mode-btn" title="Doğrudan Netleri girin">
+          ⚡ Doğrudan Net Gir
+        </button>
+      </div>
+
+      <div class="presets-container">
+        <span class="preset-label">Örnek Hedefler:</span>
+        <button type="button" class="preset-chip" data-preset="tip">🩺 Tıp</button>
+        <button type="button" class="preset-chip" data-preset="muhendislik">💻 Mühendislik</button>
+        <button type="button" class="preset-chip" data-preset="hukuk">⚖️ Hukuk</button>
+        <button type="button" class="preset-chip" data-preset="sozel">📚 Sözel Derece</button>
+        <button type="button" class="preset-chip" data-preset="dil">🌍 YDT / Dil</button>
+        <button type="button" class="preset-chip reset-chip" data-preset="reset">🔄 Sıfırla</button>
+      </div>
+    </div>
+
+    <!-- Main Grid: Left Inputs, Right Results -->
+    <div class="calculator-grid">
+
+      <!-- LEFT COLUMN: Exam Inputs -->
+      <div class="inputs-column">
+
+        <!-- Navigation Tabs -->
+        <div class="exam-tabs">
+          <button type="button" class="exam-tab active" data-target="tyt">
+            📝 1. Oturum: TYT (Temel Yeterlilik)
+          </button>
+          <button type="button" class="exam-tab" data-target="ayt">
+            📐 2. Oturum: AYT (Alan Yeterlilik)
+          </button>
+          <button type="button" class="exam-tab" data-target="ydt">
+            🌐 3. Oturum: YDT (Yabancı Dil)
+          </button>
+        </div>
+
+        <!-- TYT TAB CONTENT -->
+        <div id="pane_tyt" class="exam-pane">
+          <div class="calc-card">
+            <div class="calc-card-title">
+              <h3>TYT Testleri <span class="sub-note">(Toplam 120 Soru)</span></h3>
+            </div>
+            <table class="test-table">
+              <thead>
+                <tr>
+                  <th>Test Adı</th>
+                  <th class="center dy-col">Doğru</th>
+                  <th class="center dy-col">Yanlış</th>
+                  <th class="center">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="subject-name">Türkçe</span>
+                    <span class="question-count">40 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_turkce_d" class="num-input" min="0" max="40" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_turkce_y" class="num-input" min="0" max="40" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="tyt_turkce_net" class="num-input net-display" min="0" max="40" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Sosyal Bilimler</span>
+                    <span class="question-count">Tarih (5), Coğrafya (5), Felsefe (5), Din Kültürü (5) - 20 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_sosyal_d" class="num-input" min="0" max="20" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_sosyal_y" class="num-input" min="0" max="20" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="tyt_sosyal_net" class="num-input net-display" min="0" max="20" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Temel Matematik</span>
+                    <span class="question-count">40 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_mat_d" class="num-input" min="0" max="40" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_mat_y" class="num-input" min="0" max="40" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="tyt_mat_net" class="num-input net-display" min="0" max="40" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Fen Bilimleri</span>
+                    <span class="question-count">Fizik (7), Kimya (7), Biyoloji (6) - 20 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_fen_d" class="num-input" min="0" max="20" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="tyt_fen_y" class="num-input" min="0" max="20" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="tyt_fen_net" class="num-input net-display" min="0" max="20" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AYT TAB CONTENT -->
+        <div id="pane_ayt" class="exam-pane" style="display: none;">
+          <div class="calc-card">
+            <div class="calc-card-title">
+              <h3>AYT Sayısal Testleri</h3>
+            </div>
+            <table class="test-table">
+              <thead>
+                <tr>
+                  <th>Test Adı</th>
+                  <th class="center dy-col">Doğru</th>
+                  <th class="center dy-col">Yanlış</th>
+                  <th class="center">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="subject-name">AYT Matematik</span>
+                    <span class="question-count">40 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_mat_d" class="num-input" min="0" max="40" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_mat_y" class="num-input" min="0" max="40" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_mat_net" class="num-input net-display" min="0" max="40" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Fizik</span>
+                    <span class="question-count">14 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_fizik_d" class="num-input" min="0" max="14" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_fizik_y" class="num-input" min="0" max="14" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_fizik_net" class="num-input net-display" min="0" max="14" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Kimya</span>
+                    <span class="question-count">13 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_kimya_d" class="num-input" min="0" max="13" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_kimya_y" class="num-input" min="0" max="13" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_kimya_net" class="num-input net-display" min="0" max="13" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Biyoloji</span>
+                    <span class="question-count">13 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_biyoloji_d" class="num-input" min="0" max="13" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_biyoloji_y" class="num-input" min="0" max="13" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_biyoloji_net" class="num-input net-display" min="0" max="13" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-card-title">
+              <h3>AYT Eşit Ağırlık &amp; Sözel Testleri</h3>
+            </div>
+            <table class="test-table">
+              <thead>
+                <tr>
+                  <th>Test Adı</th>
+                  <th class="center dy-col">Doğru</th>
+                  <th class="center dy-col">Yanlış</th>
+                  <th class="center">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="subject-name">Türk Dili ve Edebiyatı</span>
+                    <span class="question-count">24 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_edebiyat_d" class="num-input" min="0" max="24" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_edebiyat_y" class="num-input" min="0" max="24" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_edebiyat_net" class="num-input net-display" min="0" max="24" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Tarih-1</span>
+                    <span class="question-count">10 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_tarih1_d" class="num-input" min="0" max="10" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_tarih1_y" class="num-input" min="0" max="10" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_tarih1_net" class="num-input net-display" min="0" max="10" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Coğrafya-1</span>
+                    <span class="question-count">6 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_cografya1_d" class="num-input" min="0" max="6" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_cografya1_y" class="num-input" min="0" max="6" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_cografya1_net" class="num-input net-display" min="0" max="6" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Tarih-2</span>
+                    <span class="question-count">11 Soru (Sözel)</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_tarih2_d" class="num-input" min="0" max="11" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_tarih2_y" class="num-input" min="0" max="11" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_tarih2_net" class="num-input net-display" min="0" max="11" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Coğrafya-2</span>
+                    <span class="question-count">11 Soru (Sözel)</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_cografya2_d" class="num-input" min="0" max="11" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_cografya2_y" class="num-input" min="0" max="11" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_cografya2_net" class="num-input net-display" min="0" max="11" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Felsefe Grubu</span>
+                    <span class="question-count">12 Soru (Sözel: Felsefe, Psikoloji, Sosyoloji, Mantık)</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_felsefe_d" class="num-input" min="0" max="12" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_felsefe_y" class="num-input" min="0" max="12" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_felsefe_net" class="num-input net-display" min="0" max="12" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="subject-name">Din Kültürü / İlave Felsefe</span>
+                    <span class="question-count">6 Soru (Sözel)</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_din_d" class="num-input" min="0" max="6" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ayt_din_y" class="num-input" min="0" max="6" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ayt_din_net" class="num-input net-display" min="0" max="6" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- YDT TAB CONTENT -->
+        <div id="pane_ydt" class="exam-pane" style="display: none;">
+          <div class="calc-card">
+            <div class="calc-card-title">
+              <h3>YDT (Yabancı Dil Testi)</h3>
+            </div>
+            <table class="test-table">
+              <thead>
+                <tr>
+                  <th>Test Adı</th>
+                  <th class="center dy-col">Doğru</th>
+                  <th class="center dy-col">Yanlış</th>
+                  <th class="center">Net</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="subject-name">Yabancı Dil (İngilizce / Almanca vb.)</span>
+                    <span class="question-count">80 Soru</span>
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ydt_dil_d" class="num-input" min="0" max="80" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center dy-col">
+                    <input type="number" id="ydt_dil_y" class="num-input" min="0" max="80" step="1" placeholder="0" inputmode="numeric">
+                  </td>
+                  <td class="center">
+                    <input type="number" id="ydt_dil_net" class="num-input net-display" min="0" max="80" step="0.25" placeholder="0.00" readonly>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- OBP & Diploma Settings Card -->
+        <div class="calc-card">
+          <div class="calc-card-title">
+            <h3>🎓 Diploma Notu ve Ortaöğretim Başarı Puanı (OBP)</h3>
+          </div>
+          <div class="obp-container">
+            <div class="obp-input-box">
+              <label for="diplomaInput">Diploma Notunuz (50 - 100):</label>
+              <div class="obp-input-group">
+                <input type="number" id="diplomaInput" class="obp-input" min="50" max="100" step="0.1" value="80.00" inputmode="decimal">
+                <span id="obpCalculatedDisplay" class="obp-calculated-badge">OBP: 400.00 (+48.00 Puan)</span>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="brokenObpCheckbox">
+                <span><strong>Kırık OBP:</strong> Geçen sene bir üniversite programına yerleştim (OBP katkısı yarıya düşer: ×0.06).</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="meslekEkPuanCheckbox">
+                <span><strong>Meslek Lisesi Mezunuyum:</strong> Kendi alanımla ilgili önlisans/lisans bölümlerinde ek puan uygulansın (+0.06).</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Calculate Button -->
+        <button type="button" id="calcMainBtn" class="calc-submit-btn">
+          <span>🚀 Puan ve Sıralamaları Yeniden Hesapla</span>
+        </button>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Results & Ranking Comparison -->
+      <div class="results-column">
+        <div class="results-wrapper">
+
+          <!-- Results Header Card with Score Spotlight -->
+          <div class="results-header-card">
+            <h3>
+              <span id="spotlightTypeTitle">SAY Puan ve Başarı Sırası</span>
+              <span class="badge-tag">Hesaplandı</span>
+            </h3>
+            <p>Puan türünü seçerek ilgili yıla ait sıralamaları görüntüleyin:</p>
+
+            <!-- Score Type Selector Tabs -->
+            <div class="score-type-selector">
+              <button type="button" class="score-tab-btn active" data-type="SAY">SAY</button>
+              <button type="button" class="score-tab-btn" data-type="EA">EA</button>
+              <button type="button" class="score-tab-btn" data-type="SOZ">SÖZ</button>
+              <button type="button" class="score-tab-btn" data-type="DIL">DİL</button>
+              <button type="button" class="score-tab-btn" data-type="TYT">TYT</button>
+            </div>
+
+            <!-- Spotlight Ham & Yerleştirme Box -->
+            <div class="score-spotlight">
+              <div class="spotlight-box">
+                <div class="label">ÖSYM Ham Puan</div>
+                <div id="spotlightHamScore" class="score-val">0.000</div>
+              </div>
+              <div class="spotlight-box yerlestirme">
+                <div class="label">Yerleştirme Puanı (Y-Puan)</div>
+                <div id="spotlightYerScore" class="score-val">0.000</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparative Ranking Table (Ertan Sinan Şahin Style: 2020-2024) -->
+          <div class="ranking-card">
+            <div class="ranking-card-title">
+              <span>📊 Yıllara Göre Tahmini Başarı Sırası</span>
+              <span class="ranking-badge-year">Resmi ÖSYM Yığınsal Verileri</span>
+            </div>
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>Sınav Yılı &amp; Zorluk Özelliği</th>
+                  <th style="text-align: right;">Tahmini Sıralama</th>
+                </tr>
+              </thead>
+              <tbody id="rankingTableBody">
+                <!-- Dynamically populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Rehberlik Danışman Notu & Baraj Uygunluğu -->
+          <div class="guidance-card">
+            <div class="guidance-title">
+              <span>💡 Rehberlik Servisi Uzman Değerlendirmesi</span>
+            </div>
+            <div id="guidanceAdvisorText" class="guidance-text">
+              Netleriniz hesaplanıyor...
+            </div>
+            <div id="guidanceQuotaTags" class="guidance-quotas">
+              <!-- Dynamically populated tags (Tıp barajı, Hukuk barajı vb.) -->
+            </div>
+          </div>
+
+          <!-- All Scores Summary Mini Grid -->
+          <div class="all-scores-grid">
+            <div class="mini-score-card active" id="miniCard_SAY" data-type="SAY">
+              <div class="mini-card-head">
+                <span>Sayısal (SAY)</span>
+              </div>
+              <div class="mini-card-puan">0.00</div>
+              <div class="mini-card-rank">2024: - sıra</div>
+            </div>
+
+            <div class="mini-score-card" id="miniCard_EA" data-type="EA">
+              <div class="mini-card-head">
+                <span>Eşit Ağırlık (EA)</span>
+              </div>
+              <div class="mini-card-puan">0.00</div>
+              <div class="mini-card-rank">2024: - sıra</div>
+            </div>
+
+            <div class="mini-score-card" id="miniCard_SOZ" data-type="SOZ">
+              <div class="mini-card-head">
+                <span>Sözel (SÖZ)</span>
+              </div>
+              <div class="mini-card-puan">0.00</div>
+              <div class="mini-card-rank">2024: - sıra</div>
+            </div>
+
+            <div class="mini-score-card" id="miniCard_DIL" data-type="DIL">
+              <div class="mini-card-head">
+                <span>YDT (DİL)</span>
+              </div>
+              <div class="mini-card-puan">0.00</div>
+              <div class="mini-card-rank">2024: - sıra</div>
+            </div>
+
+            <div class="mini-score-card" id="miniCard_TYT" data-type="TYT" style="grid-column: span 2;">
+              <div class="mini-card-head">
+                <span>TYT Puanı (Önlisans &amp; Özel Yetenek)</span>
+              </div>
+              <div class="mini-card-puan">0.00</div>
+              <div class="mini-card-rank">2024: - sıra</div>
+            </div>
+          </div>
+
+          <!-- Share & Print Action Buttons -->
+          <div class="action-buttons-group">
+            <button type="button" id="shareResultsBtn" class="btn-secondary-action">
+              📋 Sonucu Kopyala
+            </button>
+            <button type="button" id="printResultsBtn" class="btn-secondary-action">
+              🖨️ Yazdır / PDF İndir
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Educational Information & FAQ Section -->
+    <section class="info-section">
+      <div class="info-card">
+        <h3>ℹ️ YKS Puan ve Sıralama Hesaplama Hakkında Merak Edilenler</h3>
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>⚖️ 4 Yanlış 1 Doğruyu Nasıl Götürür?</h4>
+            <p>
+              ÖSYM sınavlarında adayın ham neti <code>Doğru - (Yanlış / 4)</code> şeklinde hesaplanır. 
+              Boş bırakılan sorular hesaplamaya katılmaz ve neti etkilemez.
+            </p>
+          </div>
+          <div class="info-box">
+            <h4>📈 Yıllara Göre Sıralama Neden Değişir?</h4>
+            <p>
+              Örneğin 2021 YKS matematik bakımından tarihin en zor sınavı olduğundan düşük netlerle çok yüksek sıralamalar gelirken; 
+              2020 ve 2023 sınavlarında konu elemeleri sebebiyle yüksek yığılma gerçekleşmiştir. Karşılaştırmalı tablomuz bu farkları görmenizi sağlar.
+            </p>
+          </div>
+          <div class="info-box">
+            <h4>🎓 OBP Katkısı Nasıl Hesaplanır?</h4>
+            <p>
+              Diploma notunuz (50 - 100) 5 ile çarpılarak OBP (250 - 500) bulunur. Bu puan 0.12 ile çarpılarak (30 - 60 puan) 
+              ham puanınıza eklenir ve üniversite tercihlerinde geçerli olan Yerleştirme Puanınızı oluşturur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p>&copy; Rehberlik Servisi. Bu hesaplama robotu en güncel ÖSYM katsayıları ve yığınsal istatistikleri referans alınarak geliştirilmiştir.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
